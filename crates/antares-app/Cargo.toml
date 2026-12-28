@@ -1,0 +1,31 @@
+[package]
+name = "antares-app"
+description = "Desktop application shell for Antares Furniture CAD (eframe + egui_dock + wgpu)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+antares-domain.workspace = true
+antares-engine.workspace = true
+antares-geom.workspace = true
+antares-production.workspace = true
+antares-render.workspace = true
+antares-storage.workspace = true
+antares-sync.workspace = true
+antares-tools.workspace = true
+eframe.workspace = true
+egui.workspace = true
+egui_dock.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+slotmap.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+wgpu.workspace = true

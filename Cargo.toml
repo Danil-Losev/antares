@@ -1,0 +1,71 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/antares-geom",
+    "crates/antares-domain",
+    "crates/antares-engine",
+    "crates/antares-storage",
+    "crates/antares-sync",
+    "crates/antares-production",
+    "crates/antares-render",
+    "crates/antares-tools",
+    "crates/antares-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+authors = ["Antares Contributors"]
+repository = "https://github.com/antares-cad/antares"
+rust-version = "1.85"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+# Optimize third-party crates (wgpu, egui, nalgebra, parry3d) in dev builds for smooth 60+ FPS
+[profile.dev.package."*"]
+opt-level = 2
+
+[workspace.dependencies]
+# Internal crates
+antares-geom = { path = "crates/antares-geom" }
+antares-domain = { path = "crates/antares-domain" }
+antares-engine = { path = "crates/antares-engine" }
+antares-storage = { path = "crates/antares-storage" }
+antares-sync = { path = "crates/antares-sync" }
+antares-production = { path = "crates/antares-production" }
+antares-render = { path = "crates/antares-render" }
+antares-tools = { path = "crates/antares-tools" }
+
+# Core utilities & serialization
+serde = { version = "1.0", features = ["derive", "rc"] }
+serde_json = "1.0"
+thiserror = "2.0"
+uuid = { version = "1.16", features = ["v4", "serde"] }
+slotmap = { version = "1.0", features = ["serde"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Geometry & collision (f64 core)
+nalgebra = { version = "0.33", features = ["serde-serialize"] }
+parry3d-f64 = { version = "0.19", features = ["serde-serialize"] }
+
+# Storage & CAS
+rusqlite = { version = "0.34", features = ["bundled"] }
+blake3 = "1.8"
+zstd = "0.13"
+
+# Graphics & UI (isolated to antares-render and antares-app)
+bytemuck = { version = "1.22", features = ["derive"] }
+wgpu = "24.0"
+egui = "0.31"
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "wgpu"] }
+egui_dock = "0.16"

@@ -1,0 +1,18 @@
+# Rust / Cargo
+/target/
+**/*.rs.bk
+*.pdb
+
+# Antares project & local database files (runtime artifacts)
+*.antr
+*.antr-wal
+*.antr-shm
+global_library.db
+global_library.db-wal
+global_library.db-shm
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

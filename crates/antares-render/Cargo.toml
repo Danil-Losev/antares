@@ -1,0 +1,20 @@
+[package]
+name = "antares-render"
+description = "Isolated wgpu 3D/2D renderer consuming RenderScene IR with picking and gizmos"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+antares-geom.workspace = true
+bytemuck.workspace = true
+nalgebra.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+wgpu.workspace = true
